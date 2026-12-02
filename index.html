@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sheng · Linux on Xiaomi Pad 6S Pro 12.4</title>
+<meta name="description" content="Mainline Linux, firmware and Debian/Armbian images for the Xiaomi Pad 6S Pro 12.4 (sheng, SM8550P). ABL boot, no U-Boot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Ctext x='32' y='44' font-size='34' font-family='monospace' fill='%233ee6a8' text-anchor='middle'%3Es%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
+
+<header class="nav">
+  <a class="brand" href="#top"><span class="dot"></span>sheng<span class="dim">.linux</span></a>
+  <nav class="links">
+    <a href="#hardware"><span class="zh">硬件</span><span class="en">Hardware</span></a>
+    <a href="#status"><span class="zh">状态</span><span class="en">Status</span></a>
+    <a href="#repos"><span class="zh">仓库</span><span class="en">Repos</span></a>
+    <a href="#build"><span class="zh">构建</span><span class="en">Build</span></a>
+    <a href="#flash"><span class="zh">刷机</span><span class="en">Flash</span></a>
+  </nav>
+  <button id="lang" class="lang" type="button" aria-label="Switch language">EN</button>
+</header>
+
+<main id="main">
+  <section id="top" class="hero">
+    <p class="eyebrow">Xiaomi Pad 6S Pro 12.4 · Qualcomm SM8550P · <code>sheng</code></p>
+    <h1>
+      <span class="zh">让 Linux 跑在<br>小米平板 6S Pro 上</span>
+      <span class="en">Linux on the<br>Xiaomi Pad 6S Pro</span>
+    </h1>
+    <p class="lead">
+      <span class="zh">主线内核、设备固件与 Debian / Armbian 镜像，通过官方 ABL 直接引导，不需要 U-Boot。硬件适配与镜像构建由 Xiaomi-sheng-armbian 独立维护。</span>
+      <span class="en">Mainline kernel, device firmware and Debian / Armbian images, booted through the stock ABL — no U-Boot needed. Hardware enablement and image builds are maintained independently by Xiaomi-sheng-armbian.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/Xiaomi-sheng-armbian/build/actions">
+        <span class="zh">构建镜像</span><span class="en">Build an image</span>
+      </a>
+      <a class="btn" href="https://github.com/Xiaomi-sheng-armbian">
+        <span class="zh">组织仓库</span><span class="en">GitHub org</span>
+      </a>
+      <a class="btn ghost" href="#flash"><span class="zh">刷机步骤</span><span class="en">Flash guide</span></a>
+    </div>
+    <dl class="stats">
+      <div><dt><span class="zh">内核</span><span class="en">Kernel</span></dt><dd>sheng-7.3.6</dd></div>
+      <div><dt><span class="zh">引导</span><span class="en">Boot</span></dt><dd>ABL</dd></div>
+      <div><dt><span class="zh">用户态</span><span class="en">Userspace</span></dt><dd>Debian 13</dd></div>
+      <div><dt><span class="zh">构建</span><span class="en">CI</span></dt><dd>Actions</dd></div>
+    </dl>
+  </section>
+
+  <section id="hardware" class="section">
+    <h2><span class="zh">硬件</span><span class="en">Hardware</span></h2>
+    <div class="grid specs">
+      <div class="card"><p class="k">SoC</p><p class="v">Snapdragon 8 Gen 2 <span class="dim">SM8550P</span></p></div>
+      <div class="card"><p class="k"><span class="zh">屏幕</span><span class="en">Display</span></p><p class="v">12.4″ · 3048×2032 · 144 Hz</p></div>
+      <div class="card"><p class="k"><span class="zh">内存</span><span class="en">RAM</span></p><p class="v">8 / 12 / 16 GiB LPDDR5X</p></div>
+      <div class="card"><p class="k"><span class="zh">存储</span><span class="en">Storage</span></p><p class="v">UFS 4.0</p></div>
+      <div class="card"><p class="k"><span class="zh">无线</span><span class="en">Wireless</span></p><p class="v">WCN7850 · Wi-Fi 7 · BT 5.3</p></div>
+      <div class="card"><p class="k"><span class="zh">音频</span><span class="en">Audio</span></p><p class="v">6 × CS35L43 + WCD9385</p></div>
+      <div class="card"><p class="k"><span class="zh">触控</span><span class="en">Touch</span></p><p class="v">Novatek NT36532E</p></div>
+      <div class="card"><p class="k"><span class="zh">键盘</span><span class="en">Keyboard</span></p><p class="v">Nanosic WN8030 <span class="dim">magnetic</span></p></div>
+    </div>
+  </section>
+
+  <section id="status" class="section">
+    <h2><span class="zh">支持状态</span><span class="en">Status</span></h2>
+    <p class="note">
+      <span class="zh">驱动与固件已在构建期接入；标为「验证中」的功能正在真机上逐项确认。</span>
+      <span class="en">Drivers and firmware are wired in at build time; items marked “testing” are being verified on real hardware.</span>
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="zh">功能</span><span class="en">Feature</span></th>
+            <th><span class="zh">状态</span><span class="en">State</span></th>
+            <th><span class="zh">说明</span><span class="en">Notes</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="zh">显示 / GPU</span><span class="en">Display / GPU</span></td><td><span class="pill ok"><span class="zh">验证中</span><span class="en">testing</span></span></td><td>DPU + a740 <span class="zh">固件与 initrd 已就绪</span><span class="en">firmware in initrd</span></td></tr>
+          <tr><td><span class="zh">触控</span><span class="en">Touch</span></td><td><span class="pill ok"><span class="zh">验证中</span><span class="en">testing</span></span></td><td>NT36532E + thp <span class="zh">守护进程</span><span class="en">userspace daemon</span></td></tr>
+          <tr><td><span class="zh">扬声器</span><span class="en">Speakers</span></td><td><span class="pill ok"><span class="zh">验证中</span><span class="en">testing</span></span></td><td>ALSA UCM + <span class="zh">上电序列</span><span class="en">UCM init</span></td></tr>
+          <tr><td>Wi-Fi</td><td><span class="pill ok"><span class="zh">验证中</span><span class="en">testing</span></span></td><td>ath12k · <span class="zh">MAC 取自 persist</span><span class="en">MAC from persist</span></td></tr>
+          <tr><td><span class="zh">蓝牙</span><span class="en">Bluetooth</span></td><td><span class="pill ok"><span class="zh">验证中</span><span class="en">testing</span></span></td><td>qca / WCN7850</td></tr>
+          <tr><td><span class="zh">键盘</span><span class="en">Keyboard</span></td><td><span class="pill ok"><span class="zh">验证中</span><span class="en">testing</span></span></td><td><span class="zh">MCU 固件随镜像安装</span><span class="en">MCU firmware shipped</span></td></tr>
+          <tr><td><span class="zh">手写笔</span><span class="en">Stylus</span></td><td><span class="pill ok"><span class="zh">验证中</span><span class="en">testing</span></span></td><td>pen-status</td></tr>
+          <tr><td><span class="zh">指纹</span><span class="en">Fingerprint</span></td><td><span class="pill wip"><span class="zh">部分支持</span><span class="en">partial</span></span></td><td>TEE + libfprint <span class="zh">补丁</span><span class="en">patches</span></td></tr>
+          <tr><td><span class="zh">快充</span><span class="en">Fast charge</span></td><td><span class="pill wip"><span class="zh">部分支持</span><span class="en">partial</span></span></td><td>MiPPS <span class="zh">认证</span><span class="en">auth</span></td></tr>
+          <tr><td><span class="zh">摄像头</span><span class="en">Camera</span></td><td><span class="pill no"><span class="zh">未支持</span><span class="en">planned</span></span></td><td><span class="zh">ISP 与传感器适配中</span><span class="en">ISP work needed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="repos" class="section">
+    <h2><span class="zh">仓库</span><span class="en">Repositories</span></h2>
+    <div class="grid repos">
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/sm8550-mainline">
+        <p class="k">sm8550-mainline</p>
+        <p class="v"><span class="zh">主线内核与设备树</span><span class="en">Mainline kernel &amp; device trees</span></p>
+        <p class="tag">sheng-7.3.6</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/sheng-firmware">
+        <p class="k">sheng-firmware</p>
+        <p class="v"><span class="zh">设备固件：ath12k / qca / cirrus / novatek / qcom</span><span class="en">Device firmware blobs</span></p>
+        <p class="tag">firmware</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/build">
+        <p class="k">build</p>
+        <p class="v"><span class="zh">Armbian 构建框架 + 板级配置</span><span class="en">Armbian build framework + board config</span></p>
+        <p class="tag">BOARD=xiaomi-sheng</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/xiaomi-sheng-thp">
+        <p class="k">xiaomi-sheng-thp</p>
+        <p class="v"><span class="zh">触控 Host Processor 守护进程</span><span class="en">Touch host processor daemon</span></p>
+        <p class="tag">userspace</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/xiaomi-sheng-keyboard-helper">
+        <p class="k">xiaomi-sheng-keyboard-helper</p>
+        <p class="v"><span class="zh">麦克风指示、铰链角度</span><span class="en">Mic LED &amp; hinge state</span></p>
+        <p class="tag">userspace</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/xiaomi-sheng-fingerprint">
+        <p class="k">xiaomi-sheng-fingerprint</p>
+        <p class="v">TEE <span class="zh">指纹，含 libfprint 补丁</span><span class="en">fingerprint, libfprint patches</span></p>
+        <p class="tag">userspace</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/xiaomi-pen-status">
+        <p class="k">xiaomi-pen-status</p>
+        <p class="v"><span class="zh">手写笔连接与电量</span><span class="en">Stylus status &amp; battery</span></p>
+        <p class="tag">userspace</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/xiaomi-charger-mode">
+        <p class="k">xiaomi-charger-mode</p>
+        <p class="v"><span class="zh">关机充电界面</span><span class="en">Off-mode charging UI</span></p>
+        <p class="tag">userspace</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/xiaomi-mipps-auth">
+        <p class="k">xiaomi-mipps-auth</p>
+        <p class="v">MiPPS / PPS <span class="zh">快充认证</span><span class="en">fast-charge auth</span></p>
+        <p class="tag">userspace</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/sheng_devauth">
+        <p class="k">sheng_devauth</p>
+        <p class="v"><span class="zh">键盘认证服务</span><span class="en">Keyboard auth service</span></p>
+        <p class="tag">userspace</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/sheng-kernel-build">
+        <p class="k">sheng-kernel-build</p>
+        <p class="v"><span class="zh">内核构建辅助</span><span class="en">Kernel build helper</span></p>
+        <p class="tag">tooling</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian/Linux-xiaomi-sheng">
+        <p class="k">Linux-xiaomi-sheng</p>
+        <p class="v"><span class="zh">早期移植 / 参考实现</span><span class="en">Early port / reference</span></p>
+        <p class="tag">reference</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="build" class="section">
+    <h2><span class="zh">构建镜像</span><span class="en">Build an image</span></h2>
+    <p class="note">
+      <span class="zh">在 build 仓库的 Actions 里运行 <strong>Build Armbian image</strong>，参数 <code>BOARD=xiaomi-sheng</code>、<code>BRANCH=current</code>、<code>RELEASE=trixie</code>。也可以本地构建：</span>
+      <span class="en">Run <strong>Build Armbian image</strong> in the build repo’s Actions with <code>BOARD=xiaomi-sheng</code>, <code>BRANCH=current</code>, <code>RELEASE=trixie</code>. Or build locally:</span>
+    </p>
+    <div class="code">
+      <button class="copy" type="button" aria-label="copy">copy</button>
+      <pre><code>git clone https://github.com/Xiaomi-sheng-armbian/build
+cd build &amp;&amp; git switch sheng
+./compile.sh BOARD=xiaomi-sheng BRANCH=current RELEASE=trixie BUILD_MINIMAL=yes</code></pre>
+    </div>
+    <p class="note"><span class="zh">产物：<code>*.img.xz</code>（Armbian 镜像）、<code>rootfs.img</code> 与 <code>boot_&lt;dtb&gt;.img</code>（ABL 格式）。</span><span class="en">Outputs: <code>*.img.xz</code>, <code>rootfs.img</code> and <code>boot_&lt;dtb&gt;.img</code> (ABL format).</span></p>
+  </section>
+
+  <section id="flash" class="section">
+    <h2><span class="zh">刷入设备</span><span class="en">Flash</span></h2>
+    <ol class="steps">
+      <li><span class="zh">解锁 bootloader，准备 <code>fastboot</code> 环境。</span><span class="en">Unlock the bootloader and set up <code>fastboot</code>.</span></li>
+      <li><span class="zh">刷入 boot 镜像（注意槽位，示例为 slot B）。</span><span class="en">Flash the boot image (slot B in this example).</span></li>
+      <li><span class="zh">把 <code>rootfs.img</code> 刷到 <code>userdata</code> 或自建分区。</span><span class="en">Flash <code>rootfs.img</code> to <code>userdata</code> or a dedicated partition.</span></li>
+    </ol>
+    <div class="code">
+      <button class="copy" type="button" aria-label="copy">copy</button>
+      <pre><code>fastboot erase dtbo_b
+fastboot flash boot_b boot_sheng_&lt;dtb&gt;.img
+fastboot flash userdata rootfs.img
+fastboot reboot</code></pre>
+    </div>
+    <p class="warn"><span class="zh">⚠ 会清除数据，操作前务必备份；请确认型号为 Xiaomi Pad 6S Pro 12.4（sheng / SM8550P）。</span><span class="en">⚠ This wipes data — back up first, and confirm your device is the Xiaomi Pad 6S Pro 12.4 (sheng / SM8550P).</span></p>
+  </section>
+</main>
+
+<footer>
+  <p>
+    <span class="zh">内核移植与设备树源自 <a href="https://github.com/ianchb/sm8550-mainline">ianchb/sm8550-mainline</a> 及更早的社区工作；板级配置与镜像由本组织维护。</span>
+    <span class="en">Kernel and device trees originate from <a href="https://github.com/ianchb/sm8550-mainline">ianchb/sm8550-mainline</a> and earlier community work; board config and images are maintained by this org.</span>
+  </p>
+  <p class="dim">
+    <a href="https://github.com/Xiaomi-sheng-armbian">GitHub</a> ·
+    <a href="https://github.com/Xiaomi-sheng-armbian/.github">Org profile</a> ·
+    <span class="zh">本站由 GitHub Pages 托管</span><span class="en">Hosted on GitHub Pages</span>
+  </p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
