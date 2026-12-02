@@ -341,3 +341,14 @@ footer p { margin: 0 0 8px; }
 /* nav logo must never stretch, even without the mark rule */
 .brand { display: inline-flex; align-items: center; }
 .brand .mark { flex: 0 0 auto; }
+
+/* hero product render (hotlinked from the vendor CDN) */
+.art {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  border-radius: 22px;
+  justify-self: end;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.5));
+  background: #fff;
+}
