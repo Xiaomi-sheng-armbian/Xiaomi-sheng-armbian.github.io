@@ -350,7 +350,7 @@ footer p { margin: 0 0 8px; }
   border-radius: 22px;
   justify-self: end;
   filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.5));
-  background: #fff;
+  background: transparent;
 }
 
 /* auto-white-bg-stripped render (added by site.js) */
