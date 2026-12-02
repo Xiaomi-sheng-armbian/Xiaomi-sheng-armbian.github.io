@@ -352,3 +352,9 @@ footer p { margin: 0 0 8px; }
   filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.5));
   background: #fff;
 }
+
+/* auto-white-bg-stripped render (added by site.js) */
+.art.clean {
+  background: transparent !important;
+  filter: drop-shadow(0 28px 56px rgba(0, 0, 0, 0.55));
+}
