@@ -337,3 +337,7 @@ footer p { margin: 0 0 8px; }
 @media (max-width: 640px) {
   .run-meta { display: none; }
 }
+
+/* nav logo must never stretch, even without the mark rule */
+.brand { display: inline-flex; align-items: center; }
+.brand .mark { flex: 0 0 auto; }
