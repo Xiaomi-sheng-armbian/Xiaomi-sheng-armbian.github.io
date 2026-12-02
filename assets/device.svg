@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" fill="none" role="img" aria-label="Xiaomi Pad 6S Pro illustration">
+  <defs>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12303f"/>
+      <stop offset="0.55" stop-color="#0e2230"/>
+      <stop offset="1" stop-color="#123a34"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3ee6a8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#58a6ff" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="kbd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18222e"/>
+      <stop offset="1" stop-color="#101821"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="160" cy="238" rx="120" ry="14" fill="url(#glow)" opacity="0.25"/>
+  <g stroke="#2c4257" stroke-width="2">
+    <rect x="38" y="18" width="244" height="164" rx="14" fill="url(#scr)"/>
+    <rect x="52" y="32" width="216" height="136" rx="6" fill="#08121a" stroke="#1d2c3b"/>
+  </g>
+  <g opacity="0.9">
+    <rect x="66" y="46" width="92" height="8" rx="4" fill="#3ee6a8" opacity="0.55"/>
+    <rect x="66" y="62" width="150" height="6" rx="3" fill="#58a6ff" opacity="0.35"/>
+    <rect x="66" y="76" width="120" height="6" rx="3" fill="#2c4257"/>
+    <rect x="66" y="92" width="168" height="6" rx="3" fill="#2c4257"/>
+    <rect x="66" y="108" width="64" height="34" rx="6" fill="#0f2029" stroke="#24384a"/>
+    <rect x="140" y="108" width="64" height="34" rx="6" fill="#0f2029" stroke="#24384a"/>
+    <rect x="214" y="108" width="42" height="34" rx="6" fill="#0f2029" stroke="#24384a"/>
+  </g>
+  <path d="M60 186 v10 M260 186 v10" stroke="#2c4257" stroke-width="3" stroke-linecap="round"/>
+  <g opacity="0.95">
+    <path d="M22 204 h276 a8 8 0 0 1 8 8 v30 a8 8 0 0 1 -8 8 h-276 a8 8 0 0 1 -8 -8 v-30 a8 8 0 0 1 8 -8 z" fill="url(#kbd)" stroke="#2c4257" stroke-width="2"/>
+    <g fill="#1b2836">
+      <rect x="30" y="214" width="30" height="10" rx="3"/><rect x="66" y="214" width="30" height="10" rx="3"/>
+      <rect x="102" y="214" width="30" height="10" rx="3"/><rect x="138" y="214" width="30" height="10" rx="3"/>
+      <rect x="174" y="214" width="30" height="10" rx="3"/><rect x="210" y="214" width="30" height="10" rx="3"/>
+      <rect x="246" y="214" width="26" height="10" rx="3"/>
+      <rect x="30" y="230" width="242" height="10" rx="3"/>
+    </g>
+  </g>
+</svg>

@@ -12,11 +12,14 @@
 <a class="skip" href="#main"><span class="zh">跳到正文</span><span class="en">Skip to content</span></a>
 
 <header class="nav">
-  <a class="brand" href="#top"><span class="dot"></span>sheng<span class="dim">.linux</span></a>
+  <a class="brand" href="#top" aria-label="sheng.linux">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#0e2a24"/><path d="M16.5 9.2c-.9-1-2.3-1.5-3.8-1.4-2 .1-3.4 1.1-3.4 2.4 0 3.1 7 1.6 7 4.4 0 1.4-1.6 2.4-3.6 2.4-1.6 0-3-.6-3.9-1.6" stroke="#3ee6a8" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+    sheng<span class="dim">.linux</span></a>
   <nav class="links">
     <a href="#hardware"><span class="zh">硬件</span><span class="en">Hardware</span></a>
     <a href="#status"><span class="zh">状态</span><span class="en">Status</span></a>
     <a href="#repos"><span class="zh">仓库</span><span class="en">Repos</span></a>
+    <a href="#builds"><span class="zh">构建记录</span><span class="en">Builds</span></a>
     <a href="#build"><span class="zh">构建</span><span class="en">Build</span></a>
     <a href="#flash"><span class="zh">刷机</span><span class="en">Flash</span></a>
   </nav>
@@ -25,6 +28,8 @@
 
 <main id="main">
   <section id="top" class="hero">
+   <div class="hero-grid">
+    <div class="hero-text">
     <p class="eyebrow">Xiaomi Pad 6S Pro 12.4 · Qualcomm SM8550P · <code>sheng</code></p>
     <h1>
       <span class="zh">让 Linux 跑在<br>小米平板 6S Pro 上</span>
@@ -43,11 +48,14 @@
       </a>
       <a class="btn ghost" href="#flash"><span class="zh">刷机步骤</span><span class="en">Flash guide</span></a>
     </div>
+    </div>
+    <img class="art" src="assets/device.svg" alt="Xiaomi Pad 6S Pro" loading="lazy">
+   </div>
     <dl class="stats">
-      <div><dt><span class="zh">内核</span><span class="en">Kernel</span></dt><dd>sheng-7.3.6</dd></div>
+      <div><dt><span class="zh">内核</span><span class="en">Kernel</span></dt><dd id="kernel-branch" title="GitHub: sm8550-mainline">sheng-7.3.6</dd></div>
       <div><dt><span class="zh">引导</span><span class="en">Boot</span></dt><dd>ABL</dd></div>
       <div><dt><span class="zh">用户态</span><span class="en">Userspace</span></dt><dd>Debian 13</dd></div>
-      <div><dt><span class="zh">构建</span><span class="en">CI</span></dt><dd>Actions</dd></div>
+      <div><dt><span class="zh">构建</span><span class="en">CI</span></dt><dd id="ci-state" title="GitHub Actions">Actions</dd></div>
     </dl>
   </section>
 
@@ -175,6 +183,22 @@ cd build &amp;&amp; git switch sheng
 ./compile.sh BOARD=xiaomi-sheng BRANCH=current RELEASE=trixie BUILD_MINIMAL=yes</code></pre>
     </div>
     <p class="note"><span class="zh">产物：<code>*.img.xz</code>（Armbian 镜像）、<code>rootfs.img</code> 与 <code>boot_&lt;dtb&gt;.img</code>（ABL 格式）。</span><span class="en">Outputs: <code>*.img.xz</code>, <code>rootfs.img</code> and <code>boot_&lt;dtb&gt;.img</code> (ABL format).</span></p>
+  </section>
+
+  <section id="builds" class="section">
+    <h2><span class="zh">最近构建</span><span class="en">Recent builds</span></h2>
+    <p class="note">
+      <span class="zh">从 <code>build</code> 仓库的 Actions 实时拉取；产物在每次 run 的 <em>Artifacts</em> 里。GitHub API 限流时只显示入口链接。</span>
+      <span class="en">Fetched live from the <code>build</code> repo’s Actions; artifacts live in each run page. Falls back to a link when the GitHub API is rate-limited.</span>
+    </p>
+    <div id="runs" class="runs" aria-live="polite">
+      <a class="run-row" href="https://github.com/Xiaomi-sheng-armbian/build/actions">
+        <span class="pill no"><span class="zh">加载中</span><span class="en">loading</span></span>
+        <span class="run-name">Build Armbian image</span>
+        <span class="run-meta dim">github.com/Xiaomi-sheng-armbian/build/actions</span>
+      </a>
+    </div>
+    <p class="note"><a href="https://github.com/Xiaomi-sheng-armbian/build/actions"><span class="zh">全部构建记录 →</span><span class="en">All workflow runs →</span></a></p>
   </section>
 
   <section id="flash" class="section">
