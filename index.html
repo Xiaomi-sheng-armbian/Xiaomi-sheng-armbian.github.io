@@ -23,6 +23,7 @@
     <a href="#builds"><span class="zh">构建记录</span><span class="en">Builds</span></a>
     <a href="#build"><span class="zh">构建</span><span class="en">Build</span></a>
     <a href="#flash"><span class="zh">刷机</span><span class="en">Flash</span></a>
+    <a href="#credits"><span class="zh">致谢</span><span class="en">Credits</span></a>
   </nav>
   <button id="lang" class="lang" type="button" aria-label="Switch language">EN</button>
 </header>
@@ -175,6 +176,76 @@
         <p class="k">Linux-xiaomi-sheng</p>
         <p class="v"><span class="zh">早期移植 / 参考实现</span><span class="en">Early port / reference</span></p>
         <p class="tag">reference</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="credits" class="section">
+    <h2><span class="zh">致谢</span><span class="en">Acknowledgements</span></h2>
+    <p class="note">
+      <span class="zh">本项目的适配与构建建立在这些上游与参考工作的基础上，感谢所有作者。</span>
+      <span class="en">This port builds on the upstream and reference work below. Thanks to all authors.</span>
+    </p>
+    <div class="grid repos">
+      <a class="card link" href="https://github.com/map220v/sm8550-mainline">
+        <p class="k">map220v</p>
+        <p class="v"><span class="zh">最早的 sheng 主线内核移植与设备树</span><span class="en">Earliest sheng mainline kernel port &amp; device trees</span></p>
+        <p class="tag">upstream port</p>
+      </a>
+      <a class="card link" href="https://github.com/ianchb">
+        <p class="k">ianchb <span class="dim">Cheng Haobo</span></p>
+        <p class="v"><span class="zh">sheng 内核分支、debian-sheng 参考镜像与设备用户态包</span><span class="en">sheng kernel branches, debian-sheng reference image, userspace packages</span></p>
+        <p class="tag">kernel &amp; reference</p>
+      </a>
+      <a class="card link" href="https://github.com/code002-2/armbian-sheng">
+        <p class="k">code002-2</p>
+        <p class="v"><span class="zh">Armbian 板级配置与 ABL 引导适配参考</span><span class="en">Armbian board config &amp; ABL boot reference</span></p>
+        <p class="tag">reference</p>
+      </a>
+      <a class="card link" href="https://github.com/alghiffaryfa19/Linux-xiaomi-sheng">
+        <p class="k">alghiffaryfa19</p>
+        <p class="v"><span class="zh">早期 Linux 镜像参考</span><span class="en">Early Linux image reference</span></p>
+        <p class="tag">reference</p>
+      </a>
+      <a class="card link" href="https://github.com/armbian/build">
+        <p class="k">Armbian</p>
+        <p class="v"><span class="zh">构建框架，含 ABL 输出扩展</span><span class="en">Build framework incl. the ABL image output extension</span></p>
+        <p class="tag">Igor Pecovnik &amp; contributors</p>
+      </a>
+      <a class="card link" href="https://www.kernel.org/">
+        <p class="k">Linux kernel <span class="dim">&amp; Qualcomm mainline</span></p>
+        <p class="v"><span class="zh">SM8550 平台、camss、音频等上游驱动</span><span class="en">Upstream SM8550, camss and audio drivers</span></p>
+        <p class="tag">upstream</p>
+      </a>
+      <a class="card link" href="https://www.debian.org/">
+        <p class="k">Debian</p>
+        <p class="v"><span class="zh">用户空间发行版</span><span class="en">Userspace distribution</span></p>
+        <p class="tag">distro</p>
+      </a>
+      <a class="card link" href="https://codeberg.org/DylanVanAssche/libssc">
+        <p class="k">Dylan Van Assche</p>
+        <p class="v"><span class="zh">libssc 与 iio-sensor-proxy（传感器 / 触控用户态）</span><span class="en">libssc &amp; iio-sensor-proxy (sensor / touch userspace)</span></p>
+        <p class="tag">userspace</p>
+      </a>
+      <a class="card link" href="https://github.com/qualcomm/fastrpc">
+        <p class="k">Qualcomm fastrpc</p>
+        <p class="v"><span class="zh">DSP RPC 用户态</span><span class="en">DSP RPC userspace</span></p>
+        <p class="tag">userspace</p>
+      </a>
+      <a class="card link" href="https://github.com/SuperKali">
+        <p class="k">SuperKali</p>
+        <p class="v"><span class="zh">Armbian Qualcomm ABL 板级支持参考</span><span class="en">Armbian Qualcomm-ABL board support reference</span></p>
+        <p class="tag">reference</p>
+      </a>
+      <a class="card link" href="https://www.mi.com/">
+        <p class="k">Xiaomi</p>
+        <p class="v"><span class="zh">设备、原厂固件与 persist 校准数据</span><span class="en">Device, stock firmware and persist calibration data</span></p>
+        <p class="tag">hardware</p>
+      </a>
+      <a class="card link" href="https://github.com/Xiaomi-sheng-armbian">
+        <p class="k">xindaowei0 <span class="dim">Xiaomi-sheng-armbian</span></p>
+        <p class="v"><span class="zh">本组织的适配、构建与测试</span><span class="en">Adaptation, builds and testing by this org</span></p>
+        <p class="tag">maintainer</p>
       </a>
     </div>
   </section>
